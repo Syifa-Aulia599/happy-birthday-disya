@@ -1,0 +1,297 @@
+  /* ============================================================
+     ISI CEPAT — ganti bagian ini sesuai kebutuhanmu
+     1. Nama & tanggal      -> cari teks "NAMA_ULTAH" & "TANGGAL_ULTAH"
+     2. Pesan utama         -> cari komentar PESAN UTAMA
+     3. Foto galeri         -> cari komentar GALERI FOTO, ganti src
+     4. Lagu                -> cari komentar SUMBER LAGU, ganti src audio
+     5. Tanggal countdown   -> cari komentar TANGGAL COUNTDOWN di bagian <script>
+     6. Warna bisa diubah lewat variabel :root di bawah
+     ============================================================ */
+
+  :root{
+    --deep: #031627;      /* biru laut paling dalam */
+    --mid: #0a4f6c;       /* teal laut */
+    --bright: #2fe6c9;    /* aqua bioluminescent terang */
+    --violet: #7c6bff;    /* ungu senja bawah laut */
+    --pink: #ff5fa3;      /* pink terumbu / bioluminescent glow */
+    --foam: #eef8f8;      /* putih busa ombak */
+    --coral: #ff8a65;     /* aksen hangat - api lilin */
+    --gold: #ffd27a;      /* aksen bintang / cahaya */
+    --ink: #072a3d;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:'Quicksand', sans-serif;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% 0%, rgba(124,107,255,.18), transparent 60%),
+      radial-gradient(ellipse 800px 500px at 85% 30%, rgba(255,95,163,.12), transparent 55%),
+      radial-gradient(ellipse 900px 600px at 50% 90%, rgba(47,230,201,.14), transparent 60%),
+      var(--deep);
+    color:var(--foam);
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--bright); color:var(--deep); }
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background:var(--deep); }
+  ::-webkit-scrollbar-thumb{ background:linear-gradient(var(--bright),var(--violet)); border-radius:10px; }
+
+  /* ---------- makhluk laut ambient (ubur-ubur & ikan) ---------- */
+  .sea-life{ position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+  .jelly{
+    position:absolute; opacity:.35; filter:drop-shadow(0 0 10px currentColor);
+    animation:jellyFloat linear infinite, jellyBob 6s ease-in-out infinite;
+  }
+  @keyframes jellyFloat{
+    0%{ transform:translateY(110vh); }
+    100%{ transform:translateY(-20vh); }
+  }
+  @keyframes jellyBob{ 0%,100%{ margin-left:0; } 50%{ margin-left:26px; } }
+  .fishie{
+    position:absolute; opacity:.3; filter:drop-shadow(0 0 6px currentColor);
+    animation:fishSwim linear infinite;
+  }
+  @keyframes fishSwim{
+    0%{ transform:translateX(-10vw) translateY(0); }
+    100%{ transform:translateX(110vw) translateY(-30px); }
+  }
+
+  .eyebrow{
+    font-family:'Poppins', sans-serif;
+    font-size:12px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--bright);
+    opacity:.85;
+  }
+  h1,h2,h3{ font-family:'Cormorant Garamond', serif; font-weight:600; }
+
+  /* ---------- efek gelembung ambient ---------- */
+  .bubbles{ position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+  .bubble{
+    position:absolute; bottom:-10%;
+    background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), rgba(255,255,255,.05) 70%);
+    border-radius:50%;
+    animation:rise linear infinite;
+    opacity:.5;
+  }
+  @keyframes rise{
+    0%{ transform:translateY(0) translateX(0); opacity:0; }
+    10%{ opacity:.6; }
+    100%{ transform:translateY(-115vh) translateX(20px); opacity:0; }
+  }
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(47,230,201,.4), transparent 60%),
+      radial-gradient(ellipse at 85% 15%, rgba(255,95,163,.22), transparent 55%),
+      radial-gradient(ellipse at 5% 30%, rgba(124,107,255,.28), transparent 55%),
+      linear-gradient(180deg, var(--deep) 0%, var(--mid) 100%);
+    padding:32px;
+  }
+  .hero-content{ position:relative; z-index:3; max-width:720px; }
+  .hero h1{
+    font-size:clamp(42px, 8vw, 88px);
+    line-height:1.05;
+    font-style:italic;
+    color:var(--foam);
+    text-shadow:0 0 40px rgba(47,230,201,.5);
+    margin:14px 0 18px;
+  }
+  .hero h1 span{
+    background:linear-gradient(90deg, var(--gold), var(--coral), var(--pink));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    font-style:normal;
+  }
+  .stars{ position:absolute; inset:0; z-index:2; pointer-events:none; }
+  .star{
+    position:absolute; width:3px; height:3px; background:var(--foam); border-radius:50%;
+    animation:twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle{ 0%,100%{ opacity:.15; } 50%{ opacity:1; } }
+  .hero p.sub{
+    font-size:clamp(16px,2vw,20px);
+    color:rgba(238,248,248,.85);
+    max-width:520px; margin:0 auto;
+    line-height:1.6;
+  }
+  .scroll-cue{
+    position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
+    z-index:3; font-family:'Poppins',sans-serif; font-size:11px;
+    letter-spacing:.2em; text-transform:uppercase; color:var(--bright);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{transform:translate(-50%,0);} 50%{transform:translate(-50%,8px);} }
+
+  /* ombak di bawah hero */
+  .waves{ position:absolute; bottom:0; left:0; width:100%; line-height:0; z-index:2; }
+  .waves svg{ width:100%; height:auto; display:block; }
+  .wave-back{ animation:drift 18s linear infinite; opacity:.5; }
+  .wave-front{ animation:drift 11s linear infinite reverse; }
+  @keyframes drift{
+    0%{ transform:translateX(0); }
+    100%{ transform:translateX(-50%); }
+  }
+
+  section{ position:relative; z-index:2; padding:100px 24px; max-width:1080px; margin:0 auto; }
+  .section-head{ text-align:center; margin-bottom:56px; }
+  .section-head h2{ font-size:clamp(32px,5vw,52px); font-style:italic; margin-top:10px; }
+  .section-head p{ color:rgba(238,248,248,.75); max-width:520px; margin:12px auto 0; }
+
+  /* ================= LILIN / UCAPAN ================= */
+  .cake-wrap{
+    display:flex; flex-direction:column; align-items:center; gap:34px;
+  }
+  .cake{ position:relative; }
+  .candles{ display:flex; gap:22px; justify-content:center; margin-bottom:-4px; }
+  .candle{
+    width:10px; height:60px;
+    background:linear-gradient(180deg,#fff3d6,#f4d9a0);
+    border-radius:4px; position:relative; cursor:pointer;
+  }
+  .candle::before{
+    content:''; position:absolute; top:-22px; left:50%; transform:translateX(-50%);
+    width:14px; height:22px;
+    background:radial-gradient(circle at 50% 30%, #fff6d0, var(--coral) 70%, transparent 75%);
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    filter:drop-shadow(0 0 8px var(--coral));
+    transition:opacity .3s ease, transform .3s ease;
+  }
+  .candle.blown::before{ opacity:0; transform:translateX(-50%) scale(.3); }
+  .candle .smoke{
+    position:absolute; top:-30px; left:50%; transform:translateX(-50%);
+    width:3px; height:0; background:rgba(255,255,255,.5); border-radius:2px;
+    opacity:0; transition:opacity .4s ease;
+  }
+  .candle.blown .smoke{ opacity:.6; animation:smokeUp 1.4s ease-out forwards; }
+  @keyframes smokeUp{ 0%{height:0; opacity:.6;} 100%{height:40px; opacity:0; transform:translate(-50%,-30px);} }
+
+  .tier{ border-radius:10px 10px 4px 4px; margin:0 auto; box-shadow:0 12px 30px rgba(0,0,0,.35); }
+  .tier1{ width:150px; height:60px; background:linear-gradient(180deg,var(--bright),var(--mid)); }
+  .tier2{ width:210px; height:70px; background:linear-gradient(180deg,#3fd2c7,var(--bright)); margin-top:-2px; }
+  .plate{ width:250px; height:14px; background:var(--foam); border-radius:50%; margin-top:2px; opacity:.9; }
+
+  .cake-hint{ font-size:14px; color:rgba(238,248,248,.65); }
+  .cake-msg{
+    min-height:26px; font-family:'Cormorant Garamond',serif; font-style:italic;
+    font-size:22px; color:var(--gold); text-align:center; transition:opacity .4s ease;
+  }
+
+  /* ================= GALERI ================= */
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:22px;
+  }
+  .frame{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;
+    padding:10px 10px 16px;
+    text-align:center;
+    transform:rotate(var(--r,0deg));
+    transition:transform .35s ease, box-shadow .35s ease;
+    cursor:pointer;
+    backdrop-filter:blur(2px);
+  }
+  .frame:nth-child(odd){ --r:-2.5deg; }
+  .frame:nth-child(even){ --r:2deg; }
+  .frame:hover{ transform:rotate(0deg) translateY(-6px); box-shadow:0 18px 34px rgba(0,0,0,.35), 0 0 26px rgba(47,230,201,.35); border-color:rgba(47,230,201,.4); }
+  .frame img{
+    width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:8px; display:block;
+  }
+  .frame .cap{ margin-top:10px; font-size:13px; color:rgba(238,248,248,.7); font-family:'Poppins',sans-serif; }
+
+  .lightbox{
+    position:fixed; inset:0; background:rgba(2,16,26,.92); z-index:50;
+    display:none; align-items:center; justify-content:center; padding:24px;
+  }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:min(90vw,600px); max-height:80vh; border-radius:12px; box-shadow:0 30px 60px rgba(0,0,0,.5); }
+  .lightbox-close{
+    position:absolute; top:26px; right:30px; color:var(--foam); font-size:32px;
+    cursor:pointer; font-family:'Poppins',sans-serif; line-height:1;
+  }
+
+  /* ================= PEMUTAR LAGU ================= */
+  .player{
+    display:flex; align-items:center; gap:20px;
+    background:linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:20px; padding:22px 26px; max-width:520px; margin:0 auto;
+    backdrop-filter:blur(4px);
+  }
+  .play-btn{
+    flex:0 0 auto; width:56px; height:56px; border-radius:50%; border:none;
+    background:radial-gradient(circle at 35% 30%, var(--bright), var(--violet));
+    color:var(--foam); font-size:20px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 22px rgba(47,230,201,.45), 0 0 30px rgba(255,95,163,.25);
+    transition:transform .2s ease;
+  }
+  .play-btn:hover{ transform:scale(1.06); }
+  .player-info{ flex:1; min-width:0; }
+  .song-title{ font-family:'Poppins',sans-serif; font-size:14px; font-weight:600; }
+  .song-sub{ font-size:12px; color:rgba(238,248,248,.6); margin-top:2px; }
+  .wave-bars{ display:flex; align-items:flex-end; gap:3px; height:24px; margin-top:10px; }
+  .wave-bars span{
+    width:3px; background:var(--bright); border-radius:2px; height:6px;
+    animation:eq 1.1s ease-in-out infinite;
+    animation-play-state:paused;
+  }
+  .player.playing .wave-bars span{ animation-play-state:running; }
+  .wave-bars span:nth-child(1){ animation-delay:.0s; }
+  .wave-bars span:nth-child(2){ animation-delay:.15s; }
+  .wave-bars span:nth-child(3){ animation-delay:.3s; }
+  .wave-bars span:nth-child(4){ animation-delay:.45s; }
+  .wave-bars span:nth-child(5){ animation-delay:.2s; }
+  .wave-bars span:nth-child(6){ animation-delay:.35s; }
+  .wave-bars span:nth-child(7){ animation-delay:.1s; }
+  @keyframes eq{ 0%,100%{ height:6px; } 50%{ height:22px; } }
+
+  /* ================= COUNTDOWN ================= */
+  .countdown{
+    display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+  }
+  .cd-box{
+    width:100px; padding:20px 10px; text-align:center; border-radius:16px;
+    background:linear-gradient(160deg, rgba(47,230,201,.14), rgba(124,107,255,.1));
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 0 30px rgba(47,230,201,.12);
+  }
+  .cd-num{
+    font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:600;
+    background:linear-gradient(180deg, var(--foam), var(--bright));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .cd-label{ font-family:'Poppins',sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:rgba(238,248,248,.6); margin-top:4px; }
+
+  /* ================= CONFETTI ================= */
+  .confetti-layer{ position:fixed; inset:0; z-index:60; pointer-events:none; overflow:hidden; display:none; }
+  .confetti-layer.on{ display:block; }
+  .confetti-piece{
+    position:absolute; top:-5%; width:8px; height:14px; opacity:.9;
+    animation:confettiFall linear forwards;
+  }
+  @keyframes confettiFall{
+    0%{ transform:translateY(0) rotate(0deg); opacity:1; }
+    100%{ transform:translateY(105vh) rotate(540deg); opacity:.2; }
+  }
+
+  /* ================= FOOTER ================= */
+  footer{
+    text-align:center; padding:70px 24px 50px; position:relative; z-index:2;
+    color:rgba(238,248,248,.6); font-size:13px;
+  }
+  footer .sign{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:var(--foam); margin-bottom:10px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; }
+  }
